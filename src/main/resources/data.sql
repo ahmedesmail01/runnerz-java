@@ -1,0 +1,1 @@
+INSERT INTO Run(title, started_on, completed_on, miles, location) VALUES('My First Run', '2024-01-01 08:00:00', '2024-01-01 08:30:00', 5, 'INDOOR');
