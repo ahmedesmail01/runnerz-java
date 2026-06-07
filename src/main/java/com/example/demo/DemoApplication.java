@@ -3,7 +3,7 @@ package com.example.demo;
 import com.example.demo.run.Location;
 import com.example.demo.run.Run;
 import com.example.demo.user.User;
-import com.example.demo.user.UserRestClient;
+import com.example.demo.user.UserHttpClient;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -38,15 +38,15 @@ public class DemoApplication {
 	}
 
 	@Bean
-	UserRestClient userHttpClient() {
+	UserHttpClient userHttpClient() {
 		RestClient restClient = RestClient.create("https://jsonplaceholder.typicode.com/");
 		HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(RestClientAdapter.create(restClient))
 				.build();
-		return factory.createClient(UserRestClient.class);
+		return factory.createClient(UserHttpClient.class);
 	}
 
 	@Bean
-	CommandLineRunner runner(UserRestClient client) {
+	CommandLineRunner runner(UserHttpClient client) {
 		return args -> {
 			try {
 				List<User> users = client.findAll();
